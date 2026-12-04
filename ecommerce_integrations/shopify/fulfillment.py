@@ -61,6 +61,9 @@ def create_delivery_note(shopify_order, setting, so, company_config=None):
 			dn.items = get_fulfillment_items(
 				dn.items, fulfillment.get("line_items"), warehouse=warehouse
 			)
+			from ecommerce_integrations.shopify.stock_utils import ensure_serial_batch_fields_for_outward
+
+			ensure_serial_batch_fields_for_outward(dn)
 			dn.flags.ignore_mandatory = True
 			dn.save()
 			dn.submit()
